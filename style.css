@@ -1,0 +1,139 @@
+:root {
+  --ink: #19191d;
+  --accent: #193dc8;
+  --rule: #d8d8dc;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --serif: Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 24px; }
+body { margin: 0; background: white; color: var(--ink); font: 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+header, main, footer { width: min(1100px, 90%); margin-inline: auto; }
+a, summary { color: var(--accent); text-underline-offset: .17em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-block: 19px 14px; border-bottom: 2px solid var(--ink); }
+.brand { color: var(--ink); font: 700 21px/1 var(--serif); letter-spacing: -.05em; text-decoration: none; white-space: nowrap; }
+nav, .links { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 18px; }
+nav a { font-size: 14px; text-decoration: none; color: var(--ink); }
+nav a:hover { text-decoration: underline; color: var(--accent); }
+main { display:grid; grid-template-columns:minmax(190px, 216px) minmax(0,1fr); gap:clamp(28px, 4vw, 58px); align-items:start; padding-block:32px 20px; }
+.profile { align-self:start; }
+@media (min-width:761px) and (min-height:680px) {
+  .profile { position:sticky; top:24px; }
+}
+.profile-photo-stack {
+  position: relative;
+  align-self: start;
+  width: min(154px, 100%);
+  margin-bottom: 17px;
+  isolation: isolate;
+}
+.profile-photo-stack::before,
+.profile-photo-stack::after {
+  position: absolute;
+  inset: 4px;
+  content: "";
+  pointer-events: none;
+  border: 2px solid #fff;
+  background-size: cover;
+  box-shadow: 0 1px 4px #19191d33;
+}
+.profile-photo-stack::before {
+  transform: translate(-8px, 3px) rotate(-8deg);
+  background-image: url("assets/profile-hover/01-valley.jpg");
+  background-position: 60% center;
+}
+.profile-photo-stack::after {
+  transform: translate(8px, 4px) rotate(8deg);
+  background-image: url("assets/profile-hover/04-city-waterfront.jpg");
+  background-position: center 90%;
+}
+.profile-portrait {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 3px;
+  border: 1px solid #d2d3d8;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: 0 2px 6px #19191d24;
+}
+.profile-photo-crop {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+}
+.profile-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.profile-alternate { position: absolute; inset: 0; pointer-events: none; }
+.profile-alternate.valley { object-position: 60% center; }
+.profile-alternate.lion { object-position: center 22%; }
+.profile-alternate.gorge-bridge { object-position: center 30%; }
+.profile-alternate.city-waterfront { object-position: center 90%; }
+h1 { margin:0 0 8px; font:normal clamp(24px,2vw,28px)/1.06 var(--serif); letter-spacing:-.055em; }
+.role { margin:0 0 12px; font-size:15px; line-height:1.4; }
+.location, .news time, small, footer { font-family:var(--mono); font-size:13px; }
+.location { margin-bottom:12px; color:#474752; }
+.profile .links { display:flex; flex-direction:column; align-items:flex-start; gap:3px; font-size:14px; }
+.profile .cv { margin-block:4px 10px; }
+.links .cv { background: var(--accent); color: white; padding: 5px 13px; text-decoration: none; font-weight: 600; }
+.links .cv:hover { text-decoration: underline; }
+.content > section { border-top:1px solid var(--ink); padding:22px 0 26px; }
+.content > section:first-child { border:0; padding-top:0; }
+h2 { margin:0 0 12px; color:var(--accent); font:600 23px/1.2 var(--serif); letter-spacing:-.045em; }
+h3 { margin: 0 0 4px; font: 600 17px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; letter-spacing: -.012em; }
+p, ul { margin: 0 0 12px; }
+ul { padding-left: 1.2em; }
+li + li { margin-top: 7px; }
+#about-me p, #about-me ul { max-width: 78ch; }
+article { border-bottom: 1px solid var(--rule); padding: 12px 0; }
+article:first-of-type { padding-top: 0; }
+article:last-of-type { border: 0; padding-bottom: 0; }
+article p { margin-bottom: 4px; }
+article h3 + br { display: none; }
+#publications article p { color: #43434d; font-size: 14px; }
+#publications article p span { font-family: var(--mono); font-size: 14px; }
+.langs { max-width: 78ch; margin-top: 18px; border-top: 1px solid var(--rule); }
+.langs details { border-bottom: 1px solid var(--rule); }
+.langs summary { padding: 7px 10px; cursor: pointer; font-size: 14px; font-weight: 600; }
+.langs summary:hover { background: #f6f7fc; }
+.langs summary::marker { color: var(--accent); }
+.langs details[open] summary { color: var(--ink); }
+.language-copy {
+  margin: 0 0 10px 10px;
+  padding: 12px 16px;
+  border-left: 2px solid var(--accent);
+  background: #f6f7fc;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.language-copy > :last-child { margin-bottom: 0; }
+.langs :is([lang="zh"], [lang="ko"]) .language-copy { line-height: 1.8; }
+.news { list-style: none; padding: 0; margin: 0; }
+.news li { display: grid; grid-template-columns: 7ch 1fr; gap: 13px; padding-block: 7px; margin: 0; border-bottom: 1px solid var(--rule); }
+.news li:first-child { padding-top: 0; }
+.news li:last-child { border: 0; }
+.news time { color: var(--accent); line-height: 2; }
+footer { padding: 12px 0 46px; border-top: 2px solid var(--ink); }
+@media(max-width: 850px) {
+  header { flex-direction:column; gap:12px; }
+}
+@media(max-width: 760px) {
+  body { font-size:16px; }
+  header, main, footer { width:89%; }
+  header { padding-block:17px 13px; }
+  nav { gap:3px 13px; }
+  main { display:block; padding-top:24px; }
+  .profile { display:grid; grid-template-columns:clamp(78px,20vw,132px) minmax(0,1fr); gap:18px; margin-bottom:24px; }
+  .profile-photo-stack { width:100%; margin:0; }
+  .profile .links { flex-direction:row; flex-wrap:wrap; align-items:baseline; gap:5px 14px; }
+  .profile .links a[href^="mailto:"] { flex-basis:100%; overflow-wrap:anywhere; }
+  .profile .links .cv { margin:0; }
+  .content > section:first-child { padding-top:23px; border-top:1px solid var(--ink); }
+  .langs summary { padding-block: 9px; }
+  .language-copy { margin-left: 0; padding-inline: 12px; }
+  .news li { gap:10px; grid-template-columns:7ch 1fr; }
+}
